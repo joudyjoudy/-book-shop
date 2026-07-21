@@ -1,5 +1,7 @@
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
+// استيراد مكوّن الـ Navbar من مكانه (تأكدي من أن الحروف كابيتال وسيمول بالظبط)
+import Navbar from "../../Component/Navbar/Navbar"; 
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -22,7 +24,12 @@ export default function RootLayout({ children }) {
       lang="en"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className="min-h-full flex flex-col">
+        {/* وضع الـ Navbar هنا لكي يظهر في أعلى كل الصفحات */}
+        <Navbar /> 
+        
+        {children}
+      </body>
     </html>
   );
 }

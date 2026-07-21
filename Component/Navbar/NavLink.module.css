@@ -1,0 +1,35 @@
+.nav-item {
+    display: inline-block;
+    list-style: none;
+}
+
+.nav-item a {
+    text-decoration: none;
+    color: #555555; 
+    font-size: 16px;
+    font-weight: 500;
+    transition: color 0.2s ease;
+}
+
+.nav-item a:hover {
+    color: #000000;
+}
+
+.active a {
+    color: #000000 !important;
+    font-weight: 700 !important;
+}
+
+@media (max-width: 768px) {
+    .nav-item {
+        width: 100%;
+    }
+    
+    .nav-item a {
+        display: block;
+        padding: 15px 24px;
+        width: 100%;
+        text-align: left;
+        border-bottom: 1px solid #f9f9f9;
+    }
+}

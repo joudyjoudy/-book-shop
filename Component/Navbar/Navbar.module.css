@@ -1,0 +1,117 @@
+.nav-bar {
+    width: 100%;
+    height: 70px;
+    background-color: #ffffff;
+    border-bottom: 1px solid #eaeaea;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 4%;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+.logo{
+    object-fit: contain;
+    display: block;
+}
+.nav-bar h1 a {
+    font-size: 28px;
+    font-weight: 700;
+    color: #462363;
+    text-decoration: none;
+    font-family: 'Inter', sans-serif;
+}
+
+.nav-list {
+    display: flex;
+    gap: 25px;
+    list-style: none;
+    align-items: center;
+    transition: all 0.25s ease-in-out;
+}
+
+.nav-list :global(.active-link) {
+    display: inline-block;
+    list-style: none;
+}
+
+.nav-list :global(.active-link) a {
+    text-decoration: none;
+    color: #555555;
+    font-size: 28px;
+    font-weight: 500;
+    transition: color 0.2s ease;
+}
+
+.nav-list :global(.active-link) a:hover {
+    color: #462363;
+}
+
+.active a {
+    color: #462363 !important;
+    font-weight: 700 !important;
+}
+
+.menu-button {
+    display: none; 
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    width: 40px;
+    height: 35px;
+    background: transparent;
+    border: 1.5px solid #462363;
+    border-radius: 6px;
+    cursor: pointer;
+    padding: 8px 0;
+    z-index: 1001;
+}
+
+.menu-button span {
+    display: block;
+    width: 18px;
+    height: 2px;
+    background-color: #462363;
+    border-radius: 2px;
+}
+
+@media (max-width: 768px) {
+    .menu-button {
+        display: flex !important;
+    }
+
+    .nav-list {
+        position: absolute;
+        top: 70px;
+        left: 0;
+        width: 100%;
+        background-color: #ffffff;
+        flex-direction: column;
+        gap: 0;
+        padding: 10px 0;
+        border-bottom: 1px solid #eaeaea;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(-10px);
+    }
+
+    .nav-list :global(.active-link) {
+        width: 100%;
+    }
+    
+    .nav-list :global(.active-link) a {
+        display: block;
+        padding: 15px 24px;
+        width: 100%;
+        text-align: left;
+        border-bottom: 1px solid #f9f9f9;
+    }
+
+    .nav-list.show {
+        opacity: 1;
+        visibility: visible;
+        transform: translateY(0);
+    }
+}
